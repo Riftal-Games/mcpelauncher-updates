@@ -30,6 +30,14 @@ if [ "$found" != "$ndk_version" ]; then
   exit 2
 fi
 
+# The two folders go into CMAKE_CXX_FLAGS below, which CMake splits at spaces.
+case "$root$ndk" in
+  *[[:space:]]*)
+    echo "build-bmac: the checkout's path and the NDK's path must not contain spaces" >&2
+    exit 2
+    ;;
+esac
+
 # The compiler writes the source and NDK header paths into the library wherever a header uses __FILE__, and into
 # debug information, which the linker's build id is computed over. Mapping both folders to fixed names and
 # leaving debug information out keeps the bytes the same wherever the checkout and the NDK are.
