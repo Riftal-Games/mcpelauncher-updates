@@ -227,10 +227,10 @@ static void add_symbols() {
     return;
   }
 
-  // 1.26.45.x uses version code 26045xx. Keep the DRM compatibility module
-  // enabled through that maintained release line as well as the prior 1.26.x
-  // releases; the replacement PlayFab library is ABI-compatible across it.
-  if(androidAndChromeOSIntelArm64(*mcpelauncher_package_version_code, 2113000, 2604999)) {
+  // The upper bound is exclusive and sits one past 1.26.71.1 (offset 2607101),
+  // the newest release the replacement PlayFab library was checked against.
+  // Each later release needs its PlayFab exports checked before the bound moves.
+  if(androidAndChromeOSIntelArm64(*mcpelauncher_package_version_code, 2113000, 2607102)) {
     Dl_info info;
     dladdr((void*)&___strlcpy_chk, &info);
     dlopen_ptr((std::filesystem::path(info.dli_fname).parent_path() / cryptstring("patches") / cryptstring("libPlayFabMultiplayer.so")).c_str(), RTLD_NOW);
