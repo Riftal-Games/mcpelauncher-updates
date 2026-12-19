@@ -40,14 +40,6 @@ struct cryptstring {
   }
 };
 
-#ifndef ENABLE_VALIDATION
-JNIEnv *env;
-#endif
-
-#ifdef ENABLE_VALIDATION
-#include "validation.hpp"
-#endif
-
 bool files_identical(const std::filesystem::path& a, const std::filesystem::path& b) {
     std::cout << "start files_identical " << a << " " << b << std::endl;
     std::error_code ec;
@@ -299,12 +291,6 @@ __attribute__((visibility("default"))) jint JNI_OnLoad(JavaVM *vm, void *reserve
 #else
   JNIEnv* env = nullptr;
   vm->GetEnv((void**)&env, JNI_VERSION_1_6);
-#ifdef ENABLE_VALIDATION
-  ::env = env;
-  validate(+[]() {
-    add_symbols();
-  });
-#endif
   static auto dlsym_ptr = (dlsym_fn)dlsym(RTLD_NEXT, cryptstring("dlsym"));
 
   auto dlopen_ptr =
@@ -322,9 +308,6 @@ __attribute__((visibility("default"))) jint JNI_OnLoad(JavaVM *vm, void *reserve
 
   jnivm_register_method(env, vmRunner, 3, cryptstring("invoke").c_str(), cryptstring("(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;").c_str(),
     +[](JNIEnv* env, jobject thiz, jvalue* values) -> jvalue {
-#ifdef ENABLE_VALIDATION
-      ::env = env;
-#endif
       mod_init();
       jvalue ret{};
       return ret;
@@ -353,9 +336,5 @@ __attribute__((visibility("default"))) extern "C" void mod_preinit() {
 }
 
 __attribute__((visibility("default"))) extern "C" void mod_init() {
-#ifdef ENABLE_VALIDATION
-  validate(+[]() {});
-#else
   add_symbols();
-#endif
 }
