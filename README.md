@@ -22,3 +22,18 @@ launcher installs.
 - Do not use it for piracy!
 - Source Code contains less code than the releases
 - Untested
+
+## About this repository
+
+This is [bmac](https://github.com/Riftal-Games/bmac)'s maintained copy of
+[minecraft-linux/mcpelauncher-updates](https://github.com/minecraft-linux/mcpelauncher-updates). bmac builds its
+compatibility mod from the `bmac` branch. The code is the work of the original authors and contributors; bmac
+maintains this repository on its own and sends nothing back upstream.
+
+Licence: MIT; see [LICENSE](LICENSE).
+
+- `main` is upstream's `main`.
+- `pr-4` is the head of upstream's pull request 4 (`145560d`).
+- `bmac` is `pr-4` plus bmac's commits. The PlayFab preload covers releases up to 1.26.71.1. The Google Play
+  validation code and the vendored Google-Play-API and protobuf are removed, so the
+  `MCPELAUNCHER_UPDATES_VALIDATE` option described above does not exist on this branch.
