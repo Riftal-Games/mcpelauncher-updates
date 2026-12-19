@@ -37,3 +37,19 @@ Licence: MIT; see [LICENSE](LICENSE).
 - `bmac` is `pr-4` plus bmac's commits. The PlayFab preload covers releases up to 1.26.71.1. The Google Play
   validation code and the vendored Google-Play-API and protobuf are removed, so the
   `MCPELAUNCHER_UPDATES_VALIDATE` option described above does not exist on this branch.
+
+### Building bmac's release
+
+Releases named `bmac-<n>` hold the arm64 `libmcpelauncher-updates.so` that bmac fetches, a `SHA256SUMS` file and the
+licence texts of what is linked into the library. Each release's notes name the commit it was built from. To rebuild
+one, check that commit out and run, with the Android NDK 27.1.12297006, CMake and Ninja installed:
+
+```sh
+ANDROID_NDK_ROOT=/path/to/ndk/27.1.12297006 scripts/build-bmac.sh
+```
+
+The script refuses any other NDK version. It builds with `MCPELAUNCHER_UPDATES_STANDALONE=ON`, without debug
+information, stripped, and with the checkout's and the NDK's paths mapped to fixed names, so the library's bytes do
+not depend on where either folder is. It writes the release files to `out/bmac/` and prints the library's size and
+sha256, which should equal the release's. Checked with the NDK's macOS build and CMake 4.3.1; the NDK's Linux
+build has not been compared.
