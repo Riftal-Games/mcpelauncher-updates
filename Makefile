@@ -3,7 +3,7 @@ PLAYFAB_URL = https://github.com/PlayFab/PlayFabMultiplayer/releases/download/v1
 PLAYFAB_DIR = PlayFabMultiplayer
 
 clean:
-	rm -rf out android-x86_64 android-arm64 build-protoc
+	rm -rf out android-x86_64 android-arm64
 
 $(PLAYFAB_ZIP):
 	@echo "Downloading PlayFab ZIP..."
@@ -32,16 +32,12 @@ playfab: $(PLAYFAB_ZIP)
 	@echo "PlayFab setup complete."
 
 
-build_protoc:
-	cmake -S protobuf -B build-protoc -DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_TESTS=OFF
-	cmake --build build-protoc --parallel --target protoc
-
-release_x86_64: build_protoc
-	cmake -DANDROID_PLATFORM=21 -DANDROID_ABI=x86_64 -S . -B android-x86_64 -DCMAKE_TOOLCHAIN_FILE=${ANDROID_NDK_ROOT}/build/cmake/android.toolchain.cmake -DProtobuf_PROTOC_EXECUTABLE=build-protoc/protoc -DProtobuf_INCLUDE_DIR=protobuf/src -DCMAKE_BUILD_TYPE=Release
+release_x86_64:
+	cmake -DANDROID_PLATFORM=21 -DANDROID_ABI=x86_64 -S . -B android-x86_64 -DCMAKE_TOOLCHAIN_FILE=${ANDROID_NDK_ROOT}/build/cmake/android.toolchain.cmake -DCMAKE_BUILD_TYPE=Release
 	cmake --build android-x86_64 --parallel
 
-release_arm64: build_protoc
-	cmake -DANDROID_PLATFORM=21 -DANDROID_ABI=arm64-v8a -S . -B android-arm64 -DCMAKE_TOOLCHAIN_FILE=${ANDROID_NDK_ROOT}/build/cmake/android.toolchain.cmake -DProtobuf_PROTOC_EXECUTABLE=build-protoc/protoc -DProtobuf_INCLUDE_DIR=protobuf/src -DCMAKE_BUILD_TYPE=Release
+release_arm64:
+	cmake -DANDROID_PLATFORM=21 -DANDROID_ABI=arm64-v8a -S . -B android-arm64 -DCMAKE_TOOLCHAIN_FILE=${ANDROID_NDK_ROOT}/build/cmake/android.toolchain.cmake -DCMAKE_BUILD_TYPE=Release
 	cmake --build android-arm64 --parallel
 
 release_zips: release_x86_64 release_arm64 playfab

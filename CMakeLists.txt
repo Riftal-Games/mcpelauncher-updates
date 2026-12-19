@@ -7,16 +7,7 @@ option(MCPELAUNCHER_UPDATES_STANDALONE "Skip the PairIP JNI bridge for non-Andro
 
 find_library(log-lib log)
 
-set(protobuf_BUILD_TESTS OFF CACHE BOOL "" FORCE)
-set(protobuf_BUILD_CONFORMANCE OFF CACHE BOOL "" FORCE)
-set(protobuf_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
-set(protobuf_BUILD_PROTOC_BINARIES OFF CACHE BOOL "" FORCE)
-set(protobuf_BUILD_LIBPROTOC OFF CACHE BOOL "" FORCE)
-set(protobuf_DISABLE_RTTI ON CACHE BOOL "" FORCE)
-add_subdirectory(protobuf)
-add_subdirectory(Google-Play-API)
 add_library(mcpelauncher-updates SHARED src/main.cpp)
 if(MCPELAUNCHER_UPDATES_STANDALONE)
   target_compile_definitions(mcpelauncher-updates PRIVATE MCPELAUNCHER_UPDATES_STANDALONE)
 endif()
-target_link_libraries(mcpelauncher-updates PUBLIC libprotobuf gplayapi)
